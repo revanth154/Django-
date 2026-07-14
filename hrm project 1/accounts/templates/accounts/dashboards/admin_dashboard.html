@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4">Admin Dashboard</h3>
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card stat-card p-3 bg-primary text-white">
+      <h6>Total Employees</h6>
+      <h2>{{ total_employees }}</h2>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card p-3 bg-success text-white">
+      <h6>Total Departments</h6>
+      <h2>{{ total_departments }}</h2>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card p-3 bg-info text-white">
+      <h6>Active Users</h6>
+      <h2>{{ active_users }}</h2>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card p-3 bg-secondary text-white">
+      <h6>Inactive Users</h6>
+      <h2>{{ inactive_users }}</h2>
+    </div>
+  </div>
+</div>
+
+<div class="card p-3">
+  <h5>User Statistics by Role</h5>
+  <table class="table table-striped mt-2">
+    <thead><tr><th>Role</th><th>Count</th></tr></thead>
+    <tbody>
+      {% for role, count in role_counts.items %}
+        <tr><td>{{ role }}</td><td>{{ count }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="mt-4">
+  <a href="{% url 'employees:employee_list' %}" class="btn btn-outline-primary">Manage Employees</a>
+  <a href="/admin/" class="btn btn-outline-dark">Django Admin</a>
+</div>
+{% endblock %}

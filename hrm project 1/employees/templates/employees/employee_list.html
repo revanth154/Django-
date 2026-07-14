@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Employees{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3>Employee Management</h3>
+  {% if user.role == 'ADMIN' or user.role == 'HR' %}
+    <a href="{% url 'employees:employee_create' %}" class="btn btn-primary">+ Add Employee</a>
+  {% endif %}
+</div>
+
+<div class="card p-3">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Name</th><th>Employee ID</th><th>Department</th><th>Designation</th><th>Manager</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for emp in employees %}
+        <tr>
+          <td>{{ emp.user.get_full_name }}</td>
+          <td>{{ emp.user.employee_id }}</td>
+          <td>{{ emp.department|default:"—" }}</td>
+          <td>{{ emp.designation|default:"—" }}</td>
+          <td>{{ emp.manager.get_full_name|default:"—" }}</td>
+          <td>
+            <a href="{% url 'employees:employee_update' emp.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+            {% if user.role == 'ADMIN' %}
+              <a href="{% url 'employees:employee_delete' emp.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="text-center text-muted">No employee profiles yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

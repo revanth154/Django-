@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My Employee Profile{% endblock %}
+{% block content %}
+<h3 class="mb-4">My Employee Profile</h3>
+<div class="card p-4">
+  {% if employee %}
+    <p><strong>Department:</strong> {{ employee.department|default:"—" }}</p>
+    <p><strong>Designation:</strong> {{ employee.designation|default:"—" }}</p>
+    <p><strong>Date of Joining:</strong> {{ employee.date_of_joining|default:"—" }}</p>
+    <p><strong>Manager:</strong> {{ employee.manager.get_full_name|default:"—" }}</p>
+  {% else %}
+    <p class="text-muted">No extended profile has been created for you yet. Contact HR.</p>
+  {% endif %}
+</div>
+{% endblock %}

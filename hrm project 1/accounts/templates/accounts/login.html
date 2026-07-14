@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Login - HRMS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card p-4">
+      <h3 class="mb-3">Login</h3>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          {{ form.email.errors }}
+          <input type="email" name="email" class="form-control" required autofocus>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          {{ form.password.errors }}
+          <input type="password" name="password" class="form-control" required>
+        </div>
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+      <div class="d-flex justify-content-between mt-3">
+        <a href="{% url 'accounts:forgot_password' %}">Forgot password?</a>
+        <a href="{% url 'accounts:register' %}">Create account</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
