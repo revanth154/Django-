@@ -1,0 +1,34 @@
+body {
+    background-color: #f4f6f9;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.employee-avatar {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.employee-avatar-lg {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 1px #dee2e6;
+}
+
+.status-badge-active { background-color: #198754; }
+.status-badge-inactive { background-color: #6c757d; }
+.status-badge-on_leave { background-color: #ffc107; color: #212529; }
+
+.table thead th {
+    background-color: #212529;
+    color: #fff;
+    white-space: nowrap;
+}

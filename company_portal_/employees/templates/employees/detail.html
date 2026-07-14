@@ -1,0 +1,70 @@
+{% extends 'employees/base.html' %}
+
+{% block title %}{{ employee.full_name }} | Company Portal{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Employee Details</h2>
+    <a href="{% url 'employees:employee_list' %}" class="btn btn-outline-secondary">&larr; Back to List</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3 text-center mb-3 mb-md-0">
+                {% if employee.profile_image %}
+                    <img src="{{ employee.profile_image.url }}" class="employee-avatar-lg mb-3" alt="{{ employee.full_name }}">
+                {% else %}
+                    <div class="employee-avatar-lg bg-secondary text-white d-flex align-items-center justify-content-center fs-3 mb-3 mx-auto">
+                        {{ employee.first_name|first }}{{ employee.last_name|first }}
+                    </div>
+                {% endif %}
+                <div>
+                    <span class="badge status-badge-{{ employee.status }}">{{ employee.get_status_display }}</span>
+                </div>
+                <div class="mt-3 d-grid gap-2">
+                    <a href="{% url 'employees:employee_update' employee.pk %}" class="btn btn-primary btn-sm">Update Image / Profile</a>
+                    {% if employee.profile_image %}
+                        <a href="{% url 'employees:employee_image_delete' employee.pk %}" class="btn btn-outline-danger btn-sm">Delete Image</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-md-9">
+                <h3>{{ employee.full_name }}</h3>
+                <p class="text-muted mb-4">{{ employee.designation }} &middot; {{ employee.get_department_display }}</p>
+
+                <dl class="row">
+                    <dt class="col-sm-4">Employee ID</dt>
+                    <dd class="col-sm-8">{{ employee.employee_id }}</dd>
+
+                    <dt class="col-sm-4">Email</dt>
+                    <dd class="col-sm-8">{{ employee.email }}</dd>
+
+                    <dt class="col-sm-4">Phone</dt>
+                    <dd class="col-sm-8">{{ employee.phone }}</dd>
+
+                    <dt class="col-sm-4">Department</dt>
+                    <dd class="col-sm-8">{{ employee.get_department_display }}</dd>
+
+                    <dt class="col-sm-4">Designation</dt>
+                    <dd class="col-sm-8">{{ employee.designation }}</dd>
+
+                    <dt class="col-sm-4">Salary</dt>
+                    <dd class="col-sm-8">{{ employee.salary }}</dd>
+
+                    <dt class="col-sm-4">Joining Date</dt>
+                    <dd class="col-sm-8">{{ employee.joining_date }}</dd>
+
+                    <dt class="col-sm-4">Status</dt>
+                    <dd class="col-sm-8">{{ employee.get_status_display }}</dd>
+                </dl>
+
+                <div class="mt-3">
+                    <a href="{% url 'employees:employee_update' employee.pk %}" class="btn btn-primary">Edit</a>
+                    <a href="{% url 'employees:employee_delete' employee.pk %}" class="btn btn-danger">Delete</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

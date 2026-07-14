@@ -1,0 +1,20 @@
+{% extends 'employees/base.html' %}
+
+{% block title %}Delete {{ employee.full_name }} | Company Portal{% endblock %}
+
+{% block content %}
+<div class="card border-danger">
+    <div class="card-body">
+        <h3 class="text-danger">Confirm Delete</h3>
+        <p>Are you sure you want to delete employee
+            <strong>{{ employee.employee_id }} - {{ employee.full_name }}</strong>?
+            This action cannot be undone.
+        </p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'employees:employee_detail' employee.pk %}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
